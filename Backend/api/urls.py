@@ -1,6 +1,6 @@
 from django.urls import path
 
-from .views import (RolView, RolDetailView, OficioView, OficioDetailView, UbicacionView, UbicacionDetailView, UsuarioView, UsuarioDetailView, ProfesionalesView, LoginView, ContactoView, ExperienciaLaboralView, ExperienciaLaboralDetailView, ExperienciasProfesionalView)
+from .views import (RolView, RolDetailView, OficioView, OficioDetailView, UbicacionView, UbicacionDetailView, UsuarioView, UsuarioDetailView, ProfesionalesView, ProfesionalDetailView, LoginView, ContactoView, ExperienciaLaboralView, ExperienciaLaboralDetailView, ExperienciasProfesionalView)
 
 urlpatterns = [
 
@@ -25,6 +25,7 @@ urlpatterns = [
 
     ## PROFESIONALES
     path('profesionales/', ProfesionalesView.as_view()),
+    path('profesionales/<int:pk>/', ProfesionalDetailView.as_view()),
 
     ## EXPERIENCIAS LABORALES
     path('experiencias-laborales/', ExperienciaLaboralView.as_view()),

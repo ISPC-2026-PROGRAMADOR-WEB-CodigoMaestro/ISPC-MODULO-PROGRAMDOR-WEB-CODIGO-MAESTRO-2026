@@ -446,8 +446,6 @@ class UbicacionDetailView(APIView):
 
         return Response(status=204)
 
-
-
 ## CONTACTO
 
 class ContactoView(APIView):
@@ -481,7 +479,6 @@ class UsuarioView(APIView):
             return [AllowAny()]
 
         return [IsAuthenticated()]
-
 
     def get(self, request):
 
@@ -541,6 +538,38 @@ class ProfesionalesView(APIView):
                 'oficio': profesional.oficio_id,
                 'ubicacion': profesional.ubicacion_id
             })
+
+        return Response(datos, status=200)
+
+class ProfesionalDetailView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def get_object(self, pk):
+        return Usuario.objects.filter(
+            pk=pk,
+            rol__nombre_rol='Estándar',
+            oficio__isnull=False
+        ).first()
+
+    def get(self, request, pk):
+
+        profesional = self.get_object(pk)
+
+        if profesional is None:
+            return Response(
+                {'error': 'Profesional no encontrado'},
+                status=404
+            )
+
+        datos = {
+            'id': profesional.id,
+            'nombre': profesional.nombre,
+            'email': profesional.email,
+            'rol': profesional.rol_id,
+            'oficio': profesional.oficio_id,
+            'ubicacion': profesional.ubicacion_id
+        }
 
         return Response(datos, status=200)
 
